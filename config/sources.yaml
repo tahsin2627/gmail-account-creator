@@ -1,0 +1,27 @@
+# Free, keyless proxy list sources. Fetched on every harvest cycle.
+# Each entry declares the format so the parser knows how to read it.
+sources:
+  - name: proxifly-http
+    url: https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt
+    format: hostport
+  - name: proxifly-socks5
+    url: https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt
+    format: hostport
+  - name: proxyscrape-v4
+    url: https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=http&proxy_format=ipport&format=text
+    format: hostport
+  - name: monosans
+    url: https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt
+    format: hostport
+  - name: thespeedx
+    url: https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt
+    format: hostport
+  - name: geonode
+    url: https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc
+    format: geonode-json
+  - name: proxy-list-download
+    url: https://www.proxy-list.download/api/v1/get?type=http
+    format: hostport
+  - name: openproxy-list
+    url: https://openproxy.space/list/http
+    format: hostport
