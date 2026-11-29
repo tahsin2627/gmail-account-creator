@@ -40,7 +40,11 @@ def check_imports() -> None:
 
 def check_browsers() -> None:
     cache = Path.home() / "AppData" / "Local" / "camoufox"
-    report("camoufox browser", cache.exists(), str(cache) if cache.exists() else "run: python -m camoufox fetch")
+    report(
+        "camoufox browser",
+        cache.exists(),
+        str(cache) if cache.exists() else "run: python -m camoufox fetch",
+    )
 
 
 def check_dirs(cfg: Config) -> None:
@@ -61,8 +65,11 @@ def check_disk() -> None:
 
 
 def check_sources() -> None:
-    from factory.harvest import SOURCES
-
+    try:
+        from factory.harvest import SOURCES
+    except ImportError:
+        report("proxy sources loaded", False, "harvest module not built yet")
+        return
     report("proxy sources loaded", bool(SOURCES), f"{len(SOURCES)} source(s)", fatal=not SOURCES)
 
 
@@ -80,7 +87,9 @@ async def check_captcha(cfg: Config) -> None:
         return
     try:
         async with httpx.AsyncClient(timeout=10) as client:
-            r = await client.get("https://api.nopecha.com/status", params={"key": cfg.nopecha_key or ""})
+            r = await client.get(
+                "https://api.nopecha.com/status", params={"key": cfg.nopecha_key or ""}
+            )
         report("nopecha free quota", True, f"HTTP {r.status_code}")
     except httpx.HTTPError as exc:
         report("nopecha free quota", False, str(exc))
@@ -93,7 +102,12 @@ async def check_pool(cfg: Config) -> None:
     trusted = await store.scalar(
         "SELECT COUNT(*) FROM proxies WHERE retired=0 AND google_ok=1"
     ) or 0
-    report("proxy pool", total > 0, f"{total} known, {trusted} trusted", fatal=trusted == 0)
+    report(
+        "proxy pool",
+        trusted > 0,
+        f"{total} known, {trusted} trusted",
+        fatal=total > 0 and trusted == 0,
+    )
 
 
 async def run_doctor(cfg: Config) -> int:
