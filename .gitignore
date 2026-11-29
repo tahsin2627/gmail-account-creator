@@ -59,4 +59,12 @@ coverage/
 .gpm/
 gpm-data/
 
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
 
